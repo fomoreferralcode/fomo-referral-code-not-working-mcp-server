@@ -19,19 +19,36 @@ export function diagnoseReferrerStatus(input: {
     ? "A deposit alone does not close the window; depositing is not trading."
     : "Depositing alone would not close the window; a first buy or sell does.";
 
-  if (input.referrer_display === "named" || input.signed_up_via_token_link) {
+  if (input.referrer_display === "named") {
     return {
       state: "locked_named_referrer",
       can_add_code10: false,
       explanation:
-        "A referrer is already recorded for this account, so it cannot be removed or changed. An X Solana token-link signup can record that link's referrer and lock it.",
+        "A referrer name is already recorded for this account, so it cannot be removed or changed.",
       next_steps: [
         "Keep using the same account; do not try to replace the recorded referrer.",
-        "For a future account you legitimately create for yourself, enter your chosen code at login before any token-link signup or first trade.",
+        "Do not create another account or self-refer to change it.",
       ],
       do_not: [...DO_NOT],
       deposit_note: depositNote,
-      invite_url: FACTS.invite_url,
+      guide_url: FACTS.guide_url,
+    };
+  }
+
+  if (input.signed_up_via_token_link) {
+    return {
+      state: "check_account_after_token_link",
+      can_add_code10: "check_first",
+      explanation:
+        "An X Solana token-link signup can record that link's referrer, but the Account referrer display is the deciding check. If a name is shown, it is locked. If it shows None and no first trade has been made, CODE10 can still be added on the same account. If it shows None after a first trade, the window is closed.",
+      next_steps: [
+        "Check Account referrer before trading.",
+        "If a name is shown, keep the same account and do not create another account.",
+        "If it shows None and no first trade has been made, add CODE10 on the same account before trading.",
+        "If it shows None after a first trade, a code can no longer be added to this account.",
+      ],
+      do_not: [...DO_NOT],
+      deposit_note: depositNote,
       guide_url: FACTS.guide_url,
       disclosure: FACTS.disclosure,
     };
@@ -41,17 +58,19 @@ export function diagnoseReferrerStatus(input: {
     return {
       state: "check_account_first",
       can_add_code10: "check_first",
-      explanation:
-        "Check the Account referrer display in your profile or settings first. Wording may vary by app version.",
+      explanation: input.has_first_trade
+        ? "Check the Account referrer display first. If it shows a name, that referrer is locked. If it shows None after a first trade, the window is already closed and a code can no longer be added to this account."
+        : "Check the Account referrer display in your profile or settings first. Wording may vary by app version.",
       next_steps: [
         "Open your profile or settings and look for Account referrer.",
         "If it shows None and you have not made a first trade, add CODE10 on the same account before trading.",
         "If it shows a name, the referrer is locked.",
+        "If it shows None after a first trade, the window is closed.",
         "Do not trade while you are checking.",
       ],
       do_not: [...DO_NOT],
       deposit_note: depositNote,
-      invite_url: FACTS.invite_url,
+      ...(input.has_first_trade ? {} : { invite_url: FACTS.invite_url }),
       guide_url: FACTS.guide_url,
       disclosure: FACTS.disclosure,
     };
@@ -69,9 +88,7 @@ export function diagnoseReferrerStatus(input: {
       ],
       do_not: [...DO_NOT],
       deposit_note: depositNote,
-      invite_url: FACTS.invite_url,
       guide_url: FACTS.guide_url,
-      disclosure: FACTS.disclosure,
     };
   }
 
@@ -120,11 +137,11 @@ export function checkFirstTradeWindow(actions_done: Action[]) {
   const done = new Set(actions_done);
   if (done.has("signed_up_via_x_token_link")) {
     return {
-      window: "locked_by_token_link_referrer",
+      window: "check_account_after_token_link",
       explanation:
-        "Signing up through an X Solana token link can record that link's referrer and lock it, even before a first trade.",
+        "Signing up through an X Solana token link can record that link's referrer, but the Account referrer display decides. A name means locked; None with no first trade can still add a code on the same account; None after a first trade is closed.",
       safest_next_action:
-        "Check Account referrer. If a name is shown, it cannot be changed; do not create a second account.",
+        "Check Account referrer before trading. If a name is shown, it cannot be changed; do not create a second account.",
       do_not: [...DO_NOT],
       guide_url: FACTS.guide_url,
     };

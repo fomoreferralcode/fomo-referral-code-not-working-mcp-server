@@ -43,7 +43,7 @@ server.registerTool(
   },
   async (input) => {
     const value = diagnoseReferrerStatus(input);
-    return result(value, `${value.state}: ${value.explanation}`);
+    return result(value, `${value.state}: ${value.explanation}${"disclosure" in value ? ` ${value.disclosure}` : ""}`);
   },
 );
 
@@ -60,7 +60,7 @@ server.registerTool(
   },
   async ({ platform }) => {
     const value = getNoneRescueSteps(platform);
-    return result(value, value.steps.join(" "));
+    return result(value, `${value.steps.join(" ")} Invite: ${value.invite_url}. ${value.disclosure}`);
   },
 );
 
@@ -69,7 +69,7 @@ server.registerTool(
   {
     title: "Check Fomo first-trade window",
     description:
-      "Check whether actions already taken leave the Fomo referral-code window open, closed, or locked by a token-link referrer. Deposit and fee preview alone keep it open. Read-only.",
+      "Check whether actions already taken leave the Fomo referral-code window open, closed, or possibly recorded by a token-link signup. Deposit and fee preview alone keep it open. Read-only.",
     inputSchema: {
       actions_done: z
         .array(
@@ -87,7 +87,7 @@ server.registerTool(
   },
   async ({ actions_done }) => {
     const value = checkFirstTradeWindow(actions_done);
-    return result(value, `${value.window}: ${value.explanation}`);
+    return result(value, `${value.window}: ${value.explanation}${"disclosure" in value ? `${"invite_url" in value ? ` Invite: ${value.invite_url}.` : ""} ${value.disclosure}` : ""}`);
   },
 );
 
