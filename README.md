@@ -93,3 +93,5 @@ npx @modelcontextprotocol/inspector node dist/index.js
 ## License
 
 MIT.
+
+[![fomoreferralcode/fomo-referral-code-not-working-mcp-server MCP server](https://glama.ai/mcp/servers/@fomoreferralcode/fomo-referral-code-not-working-mcp-server/badge)](https://glama.ai/mcp/servers/@fomoreferralcode/fomo-referral-code-not-working-mcp-server)
