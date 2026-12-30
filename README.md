@@ -65,7 +65,7 @@ For the human-readable rescue guide, read [Fomo referral code not working: check
 
 ## Facts and limits
 
-Facts checked 2026-12-30.
+
 
 - Standard spot fee: 0.50%; with a documented referral discount: 0.45%.
 - $250 standard-route receipt: about $1.13 with CODE10, about $1.25 without a code. The in-app fee preview is the deciding check.

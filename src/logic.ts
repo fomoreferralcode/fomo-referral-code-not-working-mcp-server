@@ -34,7 +34,6 @@ export function diagnoseReferrerStatus(input: {
       invite_url: FACTS.invite_url,
       guide_url: FACTS.guide_url,
       disclosure: FACTS.disclosure,
-      facts_checked: FACTS.facts_checked,
     };
   }
 
@@ -55,7 +54,6 @@ export function diagnoseReferrerStatus(input: {
       invite_url: FACTS.invite_url,
       guide_url: FACTS.guide_url,
       disclosure: FACTS.disclosure,
-      facts_checked: FACTS.facts_checked,
     };
   }
 
@@ -74,7 +72,6 @@ export function diagnoseReferrerStatus(input: {
       invite_url: FACTS.invite_url,
       guide_url: FACTS.guide_url,
       disclosure: FACTS.disclosure,
-      facts_checked: FACTS.facts_checked,
     };
   }
 
@@ -94,7 +91,6 @@ export function diagnoseReferrerStatus(input: {
     invite_url: FACTS.invite_url,
     guide_url: FACTS.guide_url,
     disclosure: FACTS.disclosure,
-    facts_checked: FACTS.facts_checked,
   };
 }
 
@@ -117,7 +113,6 @@ export function getNoneRescueSteps(platform: Platform) {
       "Do not sign up through an X Solana token link before recording your chosen code; it can record someone else first and lock it.",
     do_not: [...DO_NOT],
     disclosure: FACTS.disclosure,
-    facts_checked: FACTS.facts_checked,
   };
 }
 
@@ -132,7 +127,6 @@ export function checkFirstTradeWindow(actions_done: Action[]) {
         "Check Account referrer. If a name is shown, it cannot be changed; do not create a second account.",
       do_not: [...DO_NOT],
       guide_url: FACTS.guide_url,
-      facts_checked: FACTS.facts_checked,
     };
   }
   if (done.has("confirmed_first_trade")) {
@@ -143,7 +137,6 @@ export function checkFirstTradeWindow(actions_done: Action[]) {
         "Keep the same account. You may ask in-app support, but do not expect a promised attachment.",
       do_not: [...DO_NOT],
       guide_url: FACTS.guide_url,
-      facts_checked: FACTS.facts_checked,
     };
   }
   return {
@@ -156,6 +149,5 @@ export function checkFirstTradeWindow(actions_done: Action[]) {
     invite_url: FACTS.invite_url,
     guide_url: FACTS.guide_url,
     disclosure: FACTS.disclosure,
-    facts_checked: FACTS.facts_checked,
   };
 }
